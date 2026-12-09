@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- SeaTalk1 `0x57` now encodes Signal K satellite counts above the four-bit
+  protocol limit as 15 instead of repeatedly reporting an encoder error.
+
 ## 2.1.1 - 2026-11-26
 
 ### Fixed
