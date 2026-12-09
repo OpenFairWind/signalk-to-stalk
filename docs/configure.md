@@ -28,8 +28,9 @@ apparent wind speed is metres per second; SeaTalk `0x11` carries knots with one
 decimal place. Values outside the representable SeaTalk range are rejected.
 
 `0x57` requires both `navigation.gnss.satellites` and
-`navigation.gnss.horizontalDilution`. The satellite count is limited to the
-four-bit SeaTalk field and HDOP is encoded in tenths.
+`navigation.gnss.horizontalDilution`. Its four-bit SeaTalk satellite field can
+represent at most 15; higher Signal K counts are encoded as 15, meaning 15 or
+more satellites. HDOP is encoded in tenths.
 
 `0x53` requires both `navigation.courseOverGroundTrue` and
 `navigation.magneticVariation`. It is not sent until a variation value has been

@@ -94,10 +94,14 @@ test('0x56 packs UTC date and enforces representable years', () => {
   assert.throws(() => encoder('0x56')('1999-01-01T00:00:00Z'), RangeError)
 })
 
-test('0x57 packs satellite count and HDOP in tenths', () => {
+test('0x57 packs satellite count, saturates overflow, and encodes HDOP in tenths', () => {
   assert.equal(payload(encoder('0x57')(9, 0.7)), '$STALK,57,90,07')
   assert.equal(payload(encoder('0x57')(1, 14.8)), '$STALK,57,10,94')
-  assert.throws(() => encoder('0x57')(16, 0.7), RangeError)
+  assert.equal(payload(encoder('0x57')(15, 0.7)), '$STALK,57,F0,07')
+  assert.equal(payload(encoder('0x57')(16, 0.7)), '$STALK,57,F0,07')
+  assert.equal(payload(encoder('0x57')(20, 0.4)), '$STALK,57,F0,04')
+  assert.throws(() => encoder('0x57')(-1, 0.7), RangeError)
+  assert.throws(() => encoder('0x57')(9.5, 0.7), RangeError)
   assert.throws(() => encoder('0x57')(9, 25.6), RangeError)
 })
 
